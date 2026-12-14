@@ -1,9 +1,11 @@
-import { Component, OnInit } from "@angular/core";
+import { ChangeDetectionStrategy, Component, OnInit } from "@angular/core";
 
 import { Product } from "./product";
 import { ProductService } from "./product.service";
 
 @Component({
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: "./product-table.component.html",
   styleUrls: ["./product-table.component.css"],
 })

@@ -1,27 +1,26 @@
-# MG: These are the files showing an Angular Reactive Form in the context of an application.
+# Angular product catalog
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 10.0.8.
+A reactive forms example built with Angular 22, TypeScript 6 and an in-memory product API. Changes last until the page reloads.
 
-## Development server
+## Start locally
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+Use Node.js 24.15 or later in the 24.x series and npm.
 
-## Code scaffolding
+```sh
+npm ci
+npm start
+```
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Open [the catalog](http://localhost:4200/products). Select a product to see its details. Use **Add Product** or **Edit** to change the name, code, rating, tags and description. Unsaved changes trigger a confirmation when you navigate away.
 
-## Build
+## Verify changes
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+| Command | What it checks |
+| --- | --- |
+| `npm test` | Runs the Vitest suite once |
+| `npm run lint` | Checks application types with TypeScript |
+| `npm run build-prod` | Builds the production bundle in `dist/angular-crud/` |
 
-## Running unit tests
+To check persistence during navigation, create a product, find it in the list, change its name, then delete it. Reloading restores the sample data.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+Netlify uses the production command and publish directory in `netlify.toml`. The bundled `_redirects` file routes deep links back to the app.
