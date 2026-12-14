@@ -4,7 +4,8 @@
   </div>
 
   <div class="card-body">
-    <form novalidate
+    <p *ngIf="!product && !errorMessage" role="status">Loading product…</p>
+    <form [hidden]="!product" novalidate
           (ngSubmit)="saveProduct()"
           [formGroup]="productForm">
 

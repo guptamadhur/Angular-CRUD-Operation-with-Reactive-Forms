@@ -1,6 +1,7 @@
 import { Component } from "@angular/core";
 
 @Component({
+  standalone: false,
   selector: "pm-root",
   template: `
     <nav class="navbar navbar-expand navbar-light bg-light">

@@ -4,6 +4,7 @@ import { Product } from "./product";
 import { ProductService } from "./product.service";
 
 @Component({
+  standalone: false,
   templateUrl: "./product-table.component.html",
   styleUrls: ["./product-table.component.css"],
 })
